@@ -90,7 +90,7 @@ function render(){
  '<div class="source-strip"><span>원문 '+d.page+'쪽 · 제'+d.num+'호</span><a target="_blank" rel="noopener noreferrer" href="'+safe(full)+'">원문 PDF 직접 열기 ↗</a></div></section>'+
  '<section class="pane" lang="ko"><h3>한국어 번역 <small>TRADUCCIÓN COREANA</small></h3>'+
  '<div class="translated"><p class="translation-title">'+safe(d.title)+'</p>'+
- d.paragraphs.slice(1).map(p=>'<p>'+safe(p)+'</p>').join('')+
+ d.paragraphs.slice((d.paragraphs.length>1 && d.paragraphs[0]===d.title)?1:0).map(p=>'<p>'+safe(p)+'</p>').join('')+
  '</div></section></div>'+
  '<p class="note">출처: '+pname+', 2026년 총선 공약집 제'+d.num+'호, '+d.page+'쪽. 원문 PDF 뷰어가 표시되지 않으면 ‘원문 PDF 직접 열기’를 이용하세요.</p>';
  el('toc').innerHTML=['PP','Vox'].map(p=>'<div class="section-label '+(p==='Vox'?'vox':'')+'">'+(p==='PP'?'PARTIDO POPULAR':'VOX')+'</div>'+
